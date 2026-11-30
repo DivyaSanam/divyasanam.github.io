@@ -103,6 +103,20 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
 .row h3 span{color:var(--mute);font-weight:500;font-size:16px}
 .row p{margin:6px 0 0;color:var(--mute)}
 .row.now .when{color:var(--green)}
+.row{grid-template-columns:11em minmax(0,1fr);padding:24px 0}
+.row .when{white-space:normal}
+.row .when small{display:block;font:400 13px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.row>div>p:first-of-type{color:var(--ink)}
+.row ul{margin:10px 0 0;padding-left:18px}
+.row li{margin-bottom:4px}
+.clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.clients div{background:var(--mist);border-radius:10px;padding:14px 16px}
+.clients b{display:block;font-family:"Space Grotesk";font-weight:700}
+.clients span{font-size:13px;color:var(--green);font-weight:600}
+.clients p{margin:6px 0 0;font-size:15px;color:var(--ink)}
+.row .xt{margin-top:12px;font-size:14px;color:var(--mute)}
+.row .xt b{color:var(--ink);font-weight:600}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:6px}}
 /* skills & certs */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -206,6 +220,7 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
 
 <section id="experience" class="band"><div class="wrap">
  <h2>Experience</h2>
+ <p class="lead">Two decades in financial technology, from developer to Vice President, and now into AI.</p>
  <div class="exp" id="exp"></div>
 </div></section>
 
@@ -316,7 +331,46 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
   <dl class="tech"><dt>Language</dt><dd>${esc(p.lang)}</dd><dt>Libraries</dt><dd>${esc(p.lib)}</dd><dt>Tools</dt><dd>${esc(p.tool)}</dd></dl></article>`;
  document.getElementById('feat').innerHTML=projects.filter(p=>p.f).map(card).join('');
  document.getElementById('more').innerHTML=projects.filter(p=>!p.f).map(card).join('');
- document.getElementById('exp').innerHTML=jobs.slice().reverse().map(j=>`<div class="row${j.ai?' now':''}"><div class="when">${fmt(j.s)} – ${j.ai?'now':fmt(j.e)}</div><div><h3>${esc(j.n)} <span>· ${esc(j.r)}</span></h3><p>${esc(j.d)}</p></div></div>`).join('');
+ const exp=[
+  {now:1,when:"2025 – now",co:"AI/ML programme · AITHON",role:"AI & ML upskilling, then AI fintech startup",loc:"Mumbai",
+   sum:"A year focused on AI and machine learning, followed by hands-on work at an AI startup.",
+   pts:["Executive PG Diploma in AI & ML with a GenAI focus: RAG, QLoRA fine-tuning, NLP, computer vision","Capstone: hybrid RAG with a fine-tuned intent router, lifting correct retrieval from 47% to 94.5%","AITHON (2 months): worked on Validus, an AI copilot for fund data validation; scoped the move from MVP to user uploads, PostgreSQL storage and role-based access"],
+   tech:"Python, PyTorch, Hugging Face, LangChain, ChromaDB, PostgreSQL"},
+  {when:"Sep 2022 – May 2025",co:"J.P. Morgan Chase & Co",role:"Vice President",loc:"Mumbai",
+   sum:"Headed the India engineering team for Athena, J.P. Morgan's in-house post-trade management platform (ATRS).",
+   pts:["Improved feed processing and generation times, and kept regulatory reporting on time","Owned engineering strategy and sprint planning, working with stakeholders and clients","Led an 8-person team: performance reviews, skill plans and code audits","Worked with global leads on delivery integration, Agile practices and continuous improvement","Learned the Hydra object store and the Athena ecosystem"],
+   tech:"Athena ecosystem, Python, Hydra"},
+  {when:"Aug 2015 – Sep 2022",co:"Accenture",role:"Software Engineering Associate Manager",loc:"Mumbai · Florida, USA",
+   sum:"Seven years leading engineering teams for global clients in banking, payments, government and manufacturing.",
+   clients:[
+    ["Société Générale","Tech lead / manager","Managed a 10-person Agile team on a .NET Core microservices payments platform; led 2 feature teams; integrated RabbitMQ, Kibana and PostgreSQL."],
+    ["Western Union","Technical lead","Led design and delivery of the Mass Payments API, handling high-volume transactions across 130 currencies with C# .NET Web API and SQL Server."],
+    ["Florida DMV, USA","Onsite developer (L1 visa)","Modernised legacy motor-vehicle applications with TypeScript, Durandal, C# and Entity Framework; ran sprint reviews with US stakeholders."],
+    ["Mondelez International","Cloud integration & AMS lead","Transitioned 200+ non-SAP applications from Infosys, cut the support backlog by 80%, and managed 35+ engineers across .NET, Java, mainframe and Python."],
+    ["LyondellBasell","App development lead","Migrated 50+ applications to .NET Framework 4.0 during a server upgrade with zero downtime."]],
+   tech:".NET Core, C#, Entity Framework, Angular, TypeScript, RabbitMQ, PostgreSQL, SQL Server, Oracle, Azure, Jenkins"},
+  {when:"Feb 2014 – Jul 2015",co:"MSCI",role:"Associate",loc:"Mumbai",
+   sum:"Built internal workflow tools at a global provider of investment decision-support tools.",
+   pts:["Designed and delivered ITIL-based workflow automation tools with integrated SSRS reports","Earned ITIL Foundation certification"],
+   tech:"ASP.NET MVC, Metastorm, SQL Server, SSRS"},
+  {when:"Jun 2009 – Jan 2014",co:"J.P. Morgan",role:"Associate",loc:"Mumbai",
+   sum:"Full-stack development for hedge fund management applications.",
+   pts:["Built .NET applications covering trade capture, pricing and settlement","Developed REST APIs and web front ends on a message-driven architecture"],
+   tech:"ASP.NET MVC, Razor, REST APIs, NServiceBus, NHibernate, SQL Server"},
+  {when:"Jan 2007 – May 2009",co:"Citi Technology Services (via Wipro / Nucsoft)",role:"Senior Software Engineer",loc:"Mumbai",
+   sum:"Built security and change-management systems for Citi.",
+   pts:["Led end-to-end development of CSIS, Citi's access-card management system, from design to rollout in several countries","Designed a change-management system with automated approval workflows","Led a team of 4 developers: coding standards, reviews and multi-country deployments","Contributed to data-centre management and automation work"],
+   tech:"ASP.NET, SQL Server"},
+  {when:"Jul 2005 – Dec 2006",co:"Ingenero Technologies",role:"Consultant",loc:"Mumbai",
+   sum:"Engineering and consulting services for process plants.",
+   pts:["Delivered plant data integration and monitoring systems; optimised SQL procedures and Excel applications","Built the internal website in ASP","Turned process engineers' operational needs into technical solutions"],
+   tech:"ASP, SQL, Excel"}
+ ];
+ document.getElementById('exp').innerHTML=exp.map(e=>`<article class="row${e.now?' now':''}"><div class="when">${esc(e.when)}<small>${esc(e.loc)}</small></div><div>
+  <h3>${esc(e.co)} <span>· ${esc(e.role)}</span></h3><p>${esc(e.sum)}</p>
+  ${e.pts?`<ul>${e.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${e.clients?`<div class="clients">${e.clients.map(c=>`<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span><p>${esc(c[2])}</p></div>`).join('')}</div>`:''}
+  <p class="xt"><b>Tech:</b> ${esc(e.tech)}</p></div></article>`).join('');
 }
 </script>
 </body>
