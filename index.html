@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Divya Sanam</title>
+<meta name="description" content="Divya Sanam: engineering leader with 18+ years in banking technology (J.P. Morgan VP, Accenture), now building with generative AI: RAG, fine-tuning and LLM applications.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://divyasanam.github.io/">
+<meta property="og:title" content="Divya Sanam: Engineering leader, now building with AI">
+<meta property="og:description" content="18+ years in banking technology at J.P. Morgan and Accenture. GenAI projects in RAG, QLoRA fine-tuning and document AI.">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -145,13 +151,47 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
  .figs div{border-right:0;border-bottom:1px solid var(--line)}
 }
 @media(min-width:601px){.seg .ml{display:none}}
+
+/* nav fix */
+nav .wrap{flex-wrap:wrap;row-gap:4px;overflow:visible}
+nav .links{overflow-x:auto;scrollbar-width:none;max-width:100%}
+nav .links::-webkit-scrollbar{display:none}
+@media(max-width:860px){nav .me{width:100%}nav .links{gap:16px}}
+/* section heads with toggle */
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.toggle{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.toggle:hover{background:var(--ink);color:var(--bg)}
+.toggle:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+/* collapsible */
+details.dt{border-top:1px solid var(--line);padding-top:10px}
+details.dt>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:36px;font-weight:600;font-size:14px;color:var(--green)}
+details.dt>summary::-webkit-details-marker{display:none}
+details.dt>summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:15px;line-height:1}
+details.dt[open]>summary::before{content:"−"}
+details.dt>summary .c{display:none}
+details.dt[open]>summary .o{display:none}
+details.dt[open]>summary .c{display:inline}
+details.dt .inner{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.code{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:14px;font-weight:600;width:fit-content}
+.code:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.eng .tag{color:var(--s2);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.eng .res strong{color:var(--ink)}
+.flow.small{margin:0}
+/* education */
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.edu div{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--card)}
+.edu b{display:block;font:700 18px/1.25 "Space Grotesk"}
+.edu span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.edu em{font-style:normal;font-family:"Space Grotesk";font-weight:500;color:var(--green);font-size:14px}
+.train{margin-top:16px;color:var(--mute);font-size:15px}
+.notes-link{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card)}
 </style>
 </head>
 <body>
 <nav aria-label="Sections"><div class="wrap">
  <a class="me" href="#top">Divya Sanam</a>
  <div class="links">
-  <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#notes">Notes</a><a href="#guides">Interview guides</a><a href="#contact">Contact</a>
+  <a href="#about">About</a><a href="#ai">AI projects</a><a href="#eng">Engineering projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#notes">Notes</a><a href="#contact">Contact</a>
  </div>
 </div></nav>
 
@@ -159,7 +199,7 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
  <h1>Divya Harnadhbabu Sanam</h1>
  <p class="role">Engineering leader in banking technology, <b>now building with AI</b></p>
  <p class="lead">18+ years building and leading engineering teams at J.P. Morgan, Accenture, MSCI and Citi. For the past year I've been studying AI and machine learning, and applying it to the financial operations I know well.</p>
- <div class="cta"><a class="btn solid" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+ <div class="cta"><a class="btn solid" href="#ai">See my AI projects</a><a class="btn" href="https://github.com/DivyaSanam">GitHub</a><a class="btn" href="Divya_Sanam_CV.pdf">Download CV</a></div>
 </div></header>
 
 <section class="tlband" aria-label="Career timeline, 2005 to today">
@@ -173,7 +213,7 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
  <div><strong>18+</strong><span>years in software engineering</span></div>
  <div><strong>35+</strong><span>engineers led on one engagement</span></div>
  <div><strong>200+</strong><span>applications transitioned at Mondelez</span></div>
- <div><strong>130</strong><span>currencies on the Western Union payments API</span></div>
+ <div><strong>94.5%</strong><span>correct retrieval in my GenAI capstone</span></div>
 </div>
 
 <section id="about" class="band"><div class="wrap two">
@@ -188,75 +228,63 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
  </div>
 </div></section>
 
-<section id="projects" class="band mistband"><div class="wrap">
- <h2>Projects</h2>
- <p class="lead">AI work from the last year: fund operations at AITHON, my GenAI capstone, and seven projects from my AI/ML programme.</p>
+<section id="ai" class="band mistband"><div class="wrap">
+ <div class="shead"><div><h2>AI projects</h2><p class="lead">My GenAI capstone, AI work at AITHON, and projects from my AI/ML programme.</p></div><button class="toggle" type="button" data-sec="ai">Expand all</button></div>
+ <h3 class="sub">Capstone</h3>
+ <div class="pgrid" id="cap"></div>
  <h3 class="sub">Industry work</h3>
- <div class="grid">
-  <article class="card feature">
-   <span class="tag">AITHON · Fund operations</span>
-   <h3>Validus: AI copilot for fund data validation</h3>
-   <p>Validus checks monthly fund balance sheets against configurable rules and previous months, flags exceptions, and lets users explore the results with an LLM chatbot.</p>
-   <div class="flow"><span>Balance sheet upload</span><i>→</i><span>Rules &amp; thresholds</span><i>→</i><span>Comparison report</span><i>→</i><span>LLM chat</span></div>
-   <ul>
-    <li>Scoped moving the MVP from hardcoded files to user uploads</li>
-    <li>Chose PostgreSQL to store uploads and comparison results</li>
-    <li>Planned role-based access for fund administrators</li>
-   </ul>
-   <p class="stack-t">Python · PostgreSQL · LLMs</p>
-  </article>
-  <article class="card">
-   <span class="tag">AITHON · Document AI</span>
-   <h3>Frame: financial data from messy PDFs</h3>
-   <p>Frame feeds Validus. It uses a model fine-tuned on real client documents to find and extract financial tables from PDFs that follow no standard format.</p>
-   <p class="stack-t">Learned the ingestion pipeline end to end</p>
-  </article>
- </div>
- <h3 class="sub">Featured AI/ML projects</h3>
+ <div class="pgrid" id="ind"></div>
+ <h3 class="sub">Featured programme projects</h3>
  <div class="pgrid" id="feat"></div>
- <h3 class="sub">More projects</h3>
+ <h3 class="sub">More programme projects</h3>
  <div class="pgrid more" id="more"></div>
 </div></section>
 
-<section id="experience" class="band"><div class="wrap">
- <h2>Experience</h2>
- <p class="lead">Two decades in financial technology, from developer to Vice President, and now into AI.</p>
+<section id="eng" class="band"><div class="wrap">
+ <div class="shead"><div><h2>Engineering projects</h2><p class="lead">Systems I built and led in banking, payments, government and manufacturing, plus a recent full-stack build.</p></div><button class="toggle" type="button" data-sec="eng">Expand all</button></div>
+ <div class="pgrid eng" id="engp" style="margin-top:24px"></div>
+</div></section>
+
+<section id="experience" class="band mistband"><div class="wrap">
+ <div class="shead"><div><h2>Experience</h2><p class="lead">Two decades in financial technology, from developer to Vice President, and now into AI.</p></div><button class="toggle" type="button" data-sec="experience">Expand all</button></div>
  <div class="exp" id="exp"></div>
 </div></section>
 
-<section id="skills" class="band mistband"><div class="wrap">
+<section id="skills" class="band"><div class="wrap">
  <h2>Skills</h2>
  <div class="skills">
   <div><h3>AI &amp; machine learning</h3><div class="chips g"><span>Python</span><span>RAG</span><span>Fine-tuning (QLoRA / PEFT)</span><span>PyTorch</span><span>LangChain</span><span>Hugging Face</span><span>LLMs</span><span>NLP / NER</span><span>TensorFlow / Keras</span><span>Transfer learning</span><span>scikit-learn</span><span>PySpark</span><span>pandas</span></div></div>
-  <div><h3>Engineering</h3><div class="chips"><span>.NET Core</span><span>C#</span><span>Microservices</span><span>REST APIs</span><span>Angular</span><span>TypeScript</span><span>Docker</span><span>Kubernetes</span><span>Azure</span><span>AWS</span><span>CI/CD</span></div></div>
+  <div><h3>Engineering</h3><div class="chips"><span>.NET Core</span><span>C#</span><span>Microservices</span><span>REST APIs</span><span>Angular</span><span>React</span><span>TypeScript</span><span>Docker</span><span>Kubernetes</span><span>Azure</span><span>AWS</span><span>CI/CD</span></div></div>
   <div><h3>Databases &amp; data</h3><div class="chips"><span>ChromaDB (vector database)</span><span>Vector search &amp; embeddings</span><span>PostgreSQL</span><span>SQL Server</span><span>Oracle</span><span>MongoDB</span><span>SQLite</span><span>Amazon S3</span><span>RabbitMQ</span></div></div>
   <div><h3>Leadership</h3><div class="chips"><span>Team leadership</span><span>Agile at scale</span><span>Delivery management</span><span>Vendor management</span><span>Mentoring</span></div></div>
  </div>
- <h2 style="margin-top:44px">Certifications &amp; learning</h2>
+</div></section>
+
+<section id="education" class="band mistband"><div class="wrap">
+ <h2>Education &amp; certifications</h2>
+ <div class="edu">
+  <div><em>2001 – 2005</em><b>B.E. Computer Science</b><span>Mumbai University</span></div>
+  <div><em>2025 – 2026</em><b>Executive PG Diploma in AI &amp; ML</b><span>upGrad · GenAI specialisation</span></div>
+ </div>
  <ul class="certs">
-  <li><b>Executive PG Diploma in AI &amp; ML</b><span>upGrad · GenAI specialisation</span></li>
   <li><b>AWS Certified Cloud Practitioner</b><span>Amazon Web Services</span></li>
   <li><b>Microsoft Certified Solutions Developer</b><span>MCSD</span></li>
   <li><b>Microsoft Certified Systems Administrator</b><span>MCSA</span></li>
-  <li><b>PMP training, 35 PDU</b><span>Simplilearn</span></li>
   <li><b>ITIL Foundation</b><span>Certified</span></li>
  </ul>
+ <p class="train">Training: PMP preparation (35 PDU, Simplilearn).</p>
 </div></section>
 
 <section id="notes" class="band"><div class="wrap two">
  <div>
   <h2>Notes</h2>
-  <p class="lead">My study notes on AI and machine learning, written to be useful to anyone learning the same things.</p>
+  <p class="lead">My handwritten study notes on machine learning, shared openly for anyone learning the same topics.</p>
  </div>
- <div class="empty"><h3>First notes on the way</h3><p>I'm cleaning up my notes from the programme and will publish them here.</p></div>
-</div></section>
-
-<section id="guides" class="band mistband"><div class="wrap two">
- <div>
-  <h2>Interview guides</h2>
-  <p class="lead">Practical prep guides for AI and engineering-leadership interviews, from my own preparation.</p>
+ <div class="notes-link">
+  <h3>AI &amp; ML notes</h3>
+  <p>Machine learning concepts from my AI/ML programme, as note pages on GitHub.</p>
+  <a class="code" href="https://github.com/DivyaSanam/AIMLNotes">Open notes on GitHub ↗</a>
  </div>
- <div class="empty"><h3>Guides on the way</h3><p>The first guides will appear here soon.</p></div>
 </div></section>
 
 <section id="contact" class="band contact"><div class="wrap">
@@ -264,9 +292,11 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
  <p class="lead">I'm open to leadership roles in AI and engineering, especially in financial services. Based in Mumbai.</p>
  <div class="cta">
   <a class="btn solid" href="https://in.linkedin.com/in/divya-sanam-75228989">LinkedIn</a>
+  <a class="btn" href="https://github.com/DivyaSanam">GitHub</a>
   <a class="btn" href="mailto:divya.sanam@gmail.com">Email me</a>
+  <a class="btn" href="Divya_Sanam_CV.pdf">Download CV</a>
  </div>
- <p class="addr">divya.sanam@gmail.com</p>
+ <p class="addr">divya.sanam@gmail.com · github.com/DivyaSanam</p>
 </div></section>
 <footer>© 2026 Divya Harnadhbabu Sanam · Mumbai, India</footer>
 
@@ -291,7 +321,7 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
  document.getElementById('tll').innerHTML=jobs.map(j=>{
   const w=((j.e-j.s)/span*100).toFixed(2);
   return `<div class="${j.ai?'ai':''}" style="flex:${w} 1 0"><b>${esc(j.n)}</b>${fmt(j.s)}</div>`}).join('');
- const projects=[
+const projects=[
   {f:1,cap:1,t:"Capstone: Hybrid RAG + fine-tuning for customer support",tag:"Generative AI · Capstone project",r:"94.5%",rl:"correct policy retrieved (up from 47.4%)",
    w:"A customer-support assistant that reads short, often misspelled customer messages, works out what the customer wants, and answers from the company's own policy documents (SOPs) instead of making things up. I compared three systems on the same 391 test queries: a plain model, naive RAG, and my hybrid RAG with a fine-tuned intent router.",
    d:["Cleaned 3,902 Bitext support messages (27 intents) and built a stratified 80/10/10 split with zero leakage","Measured a baseline: the plain model invented delivery times in 15.9% of answers","Built naive RAG on 13 SOPs with MiniLM embeddings and ChromaDB, and found it fetched the right SOP only 47.4% of the time","Fine-tuned Qwen2.5-1.5B with QLoRA (4-bit, rank 16, only 0.14% of parameters) to output the intent as strict JSON, in 5.4 minutes on a laptop GPU","Used the router's intent to pick the SOP: 87% exact intent match, retrieval accuracy up to 94.5%, unsupported claims down to 6.1%","Evaluated with ROUGE, BLEU, a hallucination check, consistency tests and an adversarial subset"],
@@ -325,13 +355,7 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
    d:["Sampled about 300,000 trips by date and hour from a year of data","Cleaned negative fares, missing values and outliers","Mapped demand by zone and hour with geospatial plots","Recommended where to position cabs and time-based pricing changes"],
    lang:"Python",lib:"pandas, GeoPandas, PyArrow, seaborn, Matplotlib",tool:"Jupyter"}
  ];
- const card=p=>`<article class="proj${p.cap?' cap':''}"><div class="top"><div><span class="tag">${esc(p.tag)}</span><h4 style="margin-top:10px">${esc(p.t)}</h4></div><div class="res"><strong>${esc(p.r)}</strong><span>${esc(p.rl)}</span></div></div>
-  <div><div class="lbl">The project</div><p>${esc(p.w)}</p></div>
-  <div><div class="lbl">What I did</div><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-  <dl class="tech"><dt>Language</dt><dd>${esc(p.lang)}</dd><dt>Libraries</dt><dd>${esc(p.lib)}</dd><dt>Tools</dt><dd>${esc(p.tool)}</dd></dl></article>`;
- document.getElementById('feat').innerHTML=projects.filter(p=>p.f).map(card).join('');
- document.getElementById('more').innerHTML=projects.filter(p=>!p.f).map(card).join('');
- const exp=[
+const exp=[
   {now:1,when:"2025 – now",co:"AI/ML programme · AITHON",role:"AI & ML upskilling, then AI fintech startup",loc:"Mumbai",
    sum:"A year focused on AI and machine learning, followed by hands-on work at an AI startup.",
    pts:["Executive PG Diploma in AI & ML with a GenAI focus: RAG, QLoRA fine-tuning, NLP, computer vision","Capstone: hybrid RAG with a fine-tuned intent router, lifting correct retrieval from 47% to 94.5%","AITHON (2 months): worked on Validus, an AI copilot for fund data validation; scoped the move from MVP to user uploads, PostgreSQL storage and role-based access"],
@@ -366,11 +390,84 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
    pts:["Delivered plant data integration and monitoring systems; optimised SQL procedures and Excel applications","Built the internal website in ASP","Turned process engineers' operational needs into technical solutions"],
    tech:"ASP, SQL, Excel"}
  ];
+ projects[0].code="https://github.com/DivyaSanam/CapStoneRAGProject";
+ const industry=[
+  {t:"Validus: AI copilot for fund data validation",tag:"AITHON · Fund operations",r:"2 months",rl:"AI fintech startup",
+   w:"Validus checks monthly fund balance sheets against configurable rules and previous months, flags exceptions, and lets users explore the results with an LLM chatbot. It works with Frame, AITHON's tool that extracts financial tables from unstructured PDFs.",
+   flow:["Balance sheet upload","Rules & thresholds","Comparison report","LLM chat"],
+   d:["Learned the product end to end: rule engine, comparison reports and the LLM chat layer","Scoped moving the MVP from hardcoded files to user uploads","Chose PostgreSQL to store uploads and comparison results","Planned role-based access for fund administrators and assistants"],
+   rows:[["Stack","PostgreSQL, LLM chatbot"],["Domain","Fund administration, balance-sheet validation"]]}
+ ];
+ const eng=[
+  {t:"Goal Planner: full-stack web app",tag:"Personal project · 2025",r:".NET 9",rl:"+ React 19",code:"https://github.com/DivyaSanam/goalplanner",
+   w:"A full-stack goal-tracking app where users create goals with target dates and track their progress.",
+   d:["Built a minimal API in ASP.NET Core 9 with a service layer and input validation","Added JWT authentication with multi-user data isolation and a protected frontend","Built the frontend in React 19, Vite and TypeScript","Wrote unit tests with xUnit and documented the API with Swagger"],
+   rows:[["Backend","ASP.NET Core 9, C#"],["Frontend","React 19, Vite, TypeScript"],["Testing","xUnit, Swagger"]]},
+  {t:"Athena post-trade platform",tag:"J.P. Morgan · Vice President",r:"8",rl:"engineers led",
+   w:"J.P. Morgan's in-house post-trade management platform, used for trade feeds and regulatory reporting.",
+   d:["Headed the India engineering team","Improved feed processing and generation times","Kept regulatory reporting on time","Ran sprint planning, code audits and continuous-improvement work with global leads"],
+   rows:[["Tech","Athena ecosystem, Python, Hydra object store"]]},
+  {t:"Mass Payments API",tag:"Western Union · Accenture",r:"130",rl:"currencies",
+   w:"An API that lets businesses send high volumes of payments worldwide in one go.",
+   d:["Led design and delivery as technical lead","Built REST APIs for high availability and compliance"],
+   rows:[["Tech","C#, .NET Web API, SQL Server"]]},
+  {t:"Payments microservices platform",tag:"Société Générale · Accenture",r:"2",rl:"feature teams led",
+   w:"A distributed payments platform built as .NET Core microservices.",
+   d:["Managed a 10-person Agile team and led 2 feature teams","Integrated RabbitMQ messaging, Kibana monitoring and PostgreSQL"],
+   rows:[["Tech",".NET Core, microservices, RabbitMQ, Kibana, PostgreSQL"]]},
+  {t:"Application support transition",tag:"Mondelez International · Accenture",r:"200+",rl:"apps transitioned",
+   w:"Took over support of 200+ non-SAP applications from another vendor and improved service levels.",
+   d:["Led the transition from Infosys to Accenture","Cut the support backlog by 80%","Managed 35+ engineers across .NET, Java, mainframe and Python","Improved SLAs through automation and governance"],
+   rows:[["Tech",".NET, Java, mainframe, Python, Azure"]]},
+  {t:".NET migration during server upgrade",tag:"LyondellBasell · Accenture",r:"50+",rl:"apps, zero downtime",
+   w:"Moved 50+ business applications to .NET Framework 4.0 as part of a server upgrade.",
+   d:["Directed the migration as application development lead","Planned the transition with business teams so nothing went down"],
+   rows:[["Tech",".NET Framework 4.0, SQL Server"]]},
+  {t:"Motor vehicle systems modernisation",tag:"Florida DMV, USA · Accenture",r:"USA",rl:"onsite (L1 visa)",
+   w:"Rebuilt legacy Department of Motor Vehicles applications for the State of Florida.",
+   d:["Developed the modernised applications onsite in the US","Ran Agile sprint reviews with US stakeholders"],
+   rows:[["Tech","TypeScript, Durandal, C#, Entity Framework"]]},
+  {t:"CSIS access-card management system",tag:"Citi · via Wipro / Nucsoft",r:"Multi-country",rl:"rollout",
+   w:"Citi Security Services' system for managing staff access cards across countries.",
+   d:["Led end-to-end development, from design to production","Built a change-management system with automated approval workflows","Led a team of 4 developers through reviews and multi-country deployments"],
+   rows:[["Tech","ASP.NET, SQL Server"]]},
+  {t:"Hedge fund management applications",tag:"J.P. Morgan · Associate",r:"5 yrs",rl:"full-stack",
+   w:"Applications for hedge fund trade capture, pricing and settlement.",
+   d:["Built full-stack .NET applications across the trade lifecycle","Developed REST APIs on a message-driven architecture"],
+   rows:[["Tech","ASP.NET MVC, Razor, NServiceBus, NHibernate, SQL Server"]]},
+  {t:"ITIL workflow automation",tag:"MSCI · Associate",r:"ITIL",rl:"certified",
+   w:"Internal tools that automate IT service workflows, with built-in reports.",
+   d:["Designed and delivered the workflow tools","Built integrated SSRS reports"],
+   rows:[["Tech","ASP.NET MVC, Metastorm, SQL Server, SSRS"]]}
+ ];
+ const sumBtn='<summary><span class="o">Show details</span><span class="c">Hide details</span></summary>';
+ const card=p=>{
+  const rows=p.rows||[["Language",p.lang],["Libraries",p.lib],["Tools",p.tool]];
+  return `<article class="proj${p.cap?' cap':''}"><div class="top"><div><span class="tag">${esc(p.tag)}</span><h4 style="margin-top:10px">${esc(p.t)}</h4></div>${p.r?`<div class="res"><strong>${esc(p.r)}</strong><span>${esc(p.rl)}</span></div>`:''}</div>
+  <p>${esc(p.w)}</p>
+  ${p.flow?`<div class="flow small">${p.flow.map(x=>`<span>${esc(x)}</span>`).join('<i>→</i>')}</div>`:''}
+  ${p.code?`<a class="code" href="${esc(p.code)}">View code on GitHub ↗</a>`:''}
+  <details class="dt">${sumBtn}<div class="inner">
+   <div><div class="lbl">What I did</div><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <dl class="tech">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+  </div></details></article>`};
+ document.getElementById('cap').innerHTML=projects.filter(p=>p.cap).map(card).join('');
+ document.getElementById('ind').innerHTML=industry.map(card).join('');
+ document.getElementById('feat').innerHTML=projects.filter(p=>p.f&&!p.cap).map(card).join('');
+ document.getElementById('more').innerHTML=projects.filter(p=>!p.f).map(card).join('');
+ document.getElementById('engp').innerHTML=eng.map(card).join('');
  document.getElementById('exp').innerHTML=exp.map(e=>`<article class="row${e.now?' now':''}"><div class="when">${esc(e.when)}<small>${esc(e.loc)}</small></div><div>
   <h3>${esc(e.co)} <span>· ${esc(e.role)}</span></h3><p>${esc(e.sum)}</p>
+  <details class="dt">${sumBtn}<div class="inner">
   ${e.pts?`<ul>${e.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   ${e.clients?`<div class="clients">${e.clients.map(c=>`<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span><p>${esc(c[2])}</p></div>`).join('')}</div>`:''}
-  <p class="xt"><b>Tech:</b> ${esc(e.tech)}</p></div></article>`).join('');
+  <p class="xt"><b>Tech:</b> ${esc(e.tech)}</p></div></details></div></article>`).join('');
+ document.querySelectorAll('.toggle').forEach(b=>b.addEventListener('click',()=>{
+  const ds=[...document.querySelectorAll('#'+b.dataset.sec+' details.dt')];
+  const open=!ds.every(d=>d.open);
+  ds.forEach(d=>d.open=open);
+  b.textContent=open?'Collapse all':'Expand all';
+ }));
 }
 </script>
 </body>
