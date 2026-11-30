@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divya Sanam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work-meets-personal: calm, precise, confident
+   IDEA a reconciliation ledger: 20 years of entries, the latest one flagged green for AI
+   PICTURE a full-width career band at true time scale, 2005 to now, ending in a green AI segment
+   COLOUR white ground, ink #0b0b10, signal green #00a862, mist #eafaf2; night #07130d
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT name across the top, career band full bleed beneath, figures in one ruled row; phone stacks band vertically */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mute:light-dark(#5a5f66,#9fb3a7);--line:light-dark(#e3e6e8,#1d2e25);--green:light-dark(#00a862,#2fd389);--mist:light-dark(#eafaf2,#0d2219);--card:light-dark(#ffffff,#0b1a13);--s1:light-dark(#0b0b10,#e8f3ec);--s2:light-dark(#2a2e35,#b9cbbf);--s3:light-dark(#4b5058,#8ea397)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,72px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;margin-bottom:12px}
+h3{font-size:20px;font-weight:500}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{font-size:17px;color:var(--mute);max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);overflow-x:auto}
+nav .me{font-family:"Space Grotesk";font-weight:700;white-space:nowrap;margin-right:auto;text-decoration:none}
+nav .links{display:flex;gap:18px}
+nav .links a{flex:none;text-decoration:none;color:var(--mute);font-size:15px;padding:8px 0}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
+.hero{padding-bottom:0}
+.hero .role{font-family:"Space Grotesk";font-size:clamp(18px,2vw,22px);font-weight:500;margin:14px 0 10px}
+.hero .role b{color:var(--green);font-weight:700}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+/* career band */
+.tlband{margin-top:clamp(32px,4vw,56px);background:var(--mist);padding:28px max(5vw,16px) 22px}
+.tl{display:flex;gap:3px;height:clamp(110px,14vw,150px);align-items:flex-end}
+.seg{position:relative;height:var(--h);background:var(--c);border-radius:4px 4px 0 0;transition:transform .5s ease}
+.seg.ai{background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
+.seg.ai::after{content:"AI";position:absolute;top:8px;left:50%;transform:translateX(-50%);font:700 13px "Space Grotesk";color:#fff}
+.tll{display:flex;gap:3px;margin-top:10px}
+.tll div{font-size:13px;line-height:1.3;color:var(--mute);overflow:hidden}
+.tll b{display:block;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tll .ai b{color:var(--green)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);margin-top:12px;padding-top:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figs div{padding:18px max(2vw,12px);border-right:1px solid var(--line)}
+.figs div:last-child{border-right:0}
+.figs strong{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Space Grotesk";letter-spacing:-.02em}
+.figs span{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.seg{animation:rise .9s ease both;animation-delay:var(--d)}@keyframes rise{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}}
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.story{border-left:3px solid var(--green);padding-left:20px}
+.story p{font-size:17px}
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card.feature{background:var(--mist);border-color:transparent}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);border-radius:999px;padding:3px 10px;width:fit-content}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:4px 0}
+.flow span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 9px;white-space:nowrap}
+.flow i{font-style:normal;color:var(--green);font-weight:700}
+.card ul{margin:0;padding-left:18px}
+.card li{margin-bottom:4px}
+.stack-t{font-size:14px;color:var(--mute)}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:24px;color:var(--mute);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.empty h3{color:var(--ink)}
+.sub{font-size:22px;font-weight:700;margin:44px 0 16px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.proj .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.res{text-align:right;flex:none}
+.res strong{display:block;font:700 30px/1 "Space Grotesk";color:var(--green);white-space:nowrap}
+.res span{font-size:13px;color:var(--mute)}
+.proj h4{margin:0;font:500 19px/1.2 "Space Grotesk";letter-spacing:-.01em}
+.proj p{margin:0}
+.proj .lbl{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.proj ul{margin:0;padding-left:18px}
+.proj li{margin-bottom:3px}
+.tech{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 10px;font-size:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.tech dt{color:var(--mute)}
+.tech dd{margin:0}
+.more .proj{padding:20px}
+.proj.cap{grid-column:1/-1;border:2px solid var(--green)}
+.proj.cap h4{font-size:24px}
+.proj.cap .res strong{font-size:40px}
+@media(min-width:900px){.proj.cap ul{columns:2;column-gap:40px}.proj.cap li{break-inside:avoid}}
+.more .res strong{font-size:24px}
+/* experience */
+.exp{margin-top:20px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row .when{font-family:"Space Grotesk";font-weight:500;color:var(--mute);white-space:nowrap}
+.row h3 span{color:var(--mute);font-weight:500;font-size:16px}
+.row p{margin:6px 0 0;color:var(--mute)}
+.row.now .when{color:var(--green)}
+/* skills & certs */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;background:var(--card)}
+.chips.g span{border-color:color-mix(in srgb,var(--green) 45%,transparent)}
+.certs{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.certs li{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--card)}
+.certs b{display:block}
+.certs span{font-size:14px;color:var(--mute)}
+.mistband{background:var(--mist)}
+/* contact */
+.contact{background:var(--ink);color:var(--bg)}
+.contact .lead{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.contact .btn{border-color:var(--bg)}
+.contact .btn.solid{background:var(--green);border-color:var(--green);color:#fff}
+.contact .addr{margin-top:16px;font-size:15px;color:color-mix(in srgb,var(--bg) 75%,transparent);overflow-wrap:anywhere}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .tl{flex-direction:column;height:auto;align-items:stretch;gap:6px}
+ .seg{height:30px;width:var(--w);border-radius:0 4px 4px 0;flex:none!important}
+ .seg.ai::after{top:6px;left:auto;right:8px;transform:none}
+ .tll,.axis{display:none}
+ .seg .ml{position:absolute;left:calc(100% + 8px);top:5px;font-size:13px;white-space:nowrap;color:var(--ink)}
+ .row{grid-template-columns:minmax(0,1fr);gap:4px}
+ .figs div{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media(min-width:601px){.seg .ml{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+ <a class="me" href="#top">Divya Sanam</a>
+ <div class="links">
+  <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#notes">Notes</a><a href="#guides">Interview guides</a><a href="#contact">Contact</a>
+ </div>
+</div></nav>
+
+<header id="top" class="band hero"><div class="wrap">
+ <h1>Divya Harnadhbabu Sanam</h1>
+ <p class="role">Engineering leader in banking technology, <b>now building with AI</b></p>
+ <p class="lead">18+ years building and leading engineering teams at J.P. Morgan, Accenture, MSCI and Citi. For the past year I've been studying AI and machine learning, and applying it to the financial operations I know well.</p>
+ <div class="cta"><a class="btn solid" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+</div></header>
+
+<section class="tlband" aria-label="Career timeline, 2005 to today">
+ <div class="wrap">
+  <div class="tl" id="tl"></div>
+  <div class="tll" id="tll"></div>
+  <div class="axis"><span>2005</span><span>2010</span><span>2015</span><span>2020</span><span>Today</span></div>
+ </div>
+</section>
+<div class="wrap figs">
+ <div><strong>18+</strong><span>years in software engineering</span></div>
+ <div><strong>35+</strong><span>engineers led on one engagement</span></div>
+ <div><strong>200+</strong><span>applications transitioned at Mondelez</span></div>
+ <div><strong>130</strong><span>currencies on the Western Union payments API</span></div>
+</div>
+
+<section id="about" class="band"><div class="wrap two">
+ <div>
+  <h2>About me</h2>
+  <p class="lead">I've spent my career where finance meets engineering: trade capture, post-trade reporting, payments and settlement.</p>
+ </div>
+ <div class="story">
+  <p>Most recently I was a Vice President at J.P. Morgan, heading the India engineering team for Athena, the firm's post-trade management platform. Before that I spent seven years at Accenture leading teams for Société Générale, Western Union, Mondelez and others.</p>
+  <p>In 2025 I stepped back to go deep on AI and machine learning, with a focus on generative AI. I then worked with AITHON, a fintech startup building AI tools for fund operations.</p>
+  <p>I'm looking for roles where I can lead teams that bring AI into financial services, combining real domain knowledge with hands-on understanding of how these systems are built.</p>
+ </div>
+</div></section>
+
+<section id="projects" class="band mistband"><div class="wrap">
+ <h2>Projects</h2>
+ <p class="lead">AI work from the last year: fund operations at AITHON, my GenAI capstone, and seven projects from my AI/ML programme.</p>
+ <h3 class="sub">Industry work</h3>
+ <div class="grid">
+  <article class="card feature">
+   <span class="tag">AITHON · Fund operations</span>
+   <h3>Validus: AI copilot for fund data validation</h3>
+   <p>Validus checks monthly fund balance sheets against configurable rules and previous months, flags exceptions, and lets users explore the results with an LLM chatbot.</p>
+   <div class="flow"><span>Balance sheet upload</span><i>→</i><span>Rules &amp; thresholds</span><i>→</i><span>Comparison report</span><i>→</i><span>LLM chat</span></div>
+   <ul>
+    <li>Scoped moving the MVP from hardcoded files to user uploads</li>
+    <li>Chose PostgreSQL to store uploads and comparison results</li>
+    <li>Planned role-based access for fund administrators</li>
+   </ul>
+   <p class="stack-t">Python · PostgreSQL · LLMs</p>
+  </article>
+  <article class="card">
+   <span class="tag">AITHON · Document AI</span>
+   <h3>Frame: financial data from messy PDFs</h3>
+   <p>Frame feeds Validus. It uses a model fine-tuned on real client documents to find and extract financial tables from PDFs that follow no standard format.</p>
+   <p class="stack-t">Learned the ingestion pipeline end to end</p>
+  </article>
+ </div>
+ <h3 class="sub">Featured AI/ML projects</h3>
+ <div class="pgrid" id="feat"></div>
+ <h3 class="sub">More projects</h3>
+ <div class="pgrid more" id="more"></div>
+</div></section>
+
+<section id="experience" class="band"><div class="wrap">
+ <h2>Experience</h2>
+ <div class="exp" id="exp"></div>
+</div></section>
+
+<section id="skills" class="band mistband"><div class="wrap">
+ <h2>Skills</h2>
+ <div class="skills">
+  <div><h3>AI &amp; machine learning</h3><div class="chips g"><span>Python</span><span>RAG</span><span>Fine-tuning (QLoRA / PEFT)</span><span>PyTorch</span><span>LangChain</span><span>Hugging Face</span><span>LLMs</span><span>NLP / NER</span><span>TensorFlow / Keras</span><span>Transfer learning</span><span>scikit-learn</span><span>PySpark</span><span>pandas</span></div></div>
+  <div><h3>Engineering</h3><div class="chips"><span>.NET Core</span><span>C#</span><span>Microservices</span><span>REST APIs</span><span>Angular</span><span>TypeScript</span><span>Docker</span><span>Kubernetes</span><span>Azure</span><span>AWS</span><span>CI/CD</span></div></div>
+  <div><h3>Databases &amp; data</h3><div class="chips"><span>ChromaDB (vector database)</span><span>Vector search &amp; embeddings</span><span>PostgreSQL</span><span>SQL Server</span><span>Oracle</span><span>MongoDB</span><span>SQLite</span><span>Amazon S3</span><span>RabbitMQ</span></div></div>
+  <div><h3>Leadership</h3><div class="chips"><span>Team leadership</span><span>Agile at scale</span><span>Delivery management</span><span>Vendor management</span><span>Mentoring</span></div></div>
+ </div>
+ <h2 style="margin-top:44px">Certifications &amp; learning</h2>
+ <ul class="certs">
+  <li><b>Executive PG Diploma in AI &amp; ML</b><span>upGrad · GenAI specialisation</span></li>
+  <li><b>AWS Certified Cloud Practitioner</b><span>Amazon Web Services</span></li>
+  <li><b>Microsoft Certified Solutions Developer</b><span>MCSD</span></li>
+  <li><b>Microsoft Certified Systems Administrator</b><span>MCSA</span></li>
+  <li><b>PMP training, 35 PDU</b><span>Simplilearn</span></li>
+  <li><b>ITIL Foundation</b><span>Certified</span></li>
+ </ul>
+</div></section>
+
+<section id="notes" class="band"><div class="wrap two">
+ <div>
+  <h2>Notes</h2>
+  <p class="lead">My study notes on AI and machine learning, written to be useful to anyone learning the same things.</p>
+ </div>
+ <div class="empty"><h3>First notes on the way</h3><p>I'm cleaning up my notes from the programme and will publish them here.</p></div>
+</div></section>
+
+<section id="guides" class="band mistband"><div class="wrap two">
+ <div>
+  <h2>Interview guides</h2>
+  <p class="lead">Practical prep guides for AI and engineering-leadership interviews, from my own preparation.</p>
+ </div>
+ <div class="empty"><h3>Guides on the way</h3><p>The first guides will appear here soon.</p></div>
+</div></section>
+
+<section id="contact" class="band contact"><div class="wrap">
+ <h2>Let's talk</h2>
+ <p class="lead">I'm open to leadership roles in AI and engineering, especially in financial services. Based in Mumbai.</p>
+ <div class="cta">
+  <a class="btn solid" href="https://in.linkedin.com/in/divya-sanam-75228989">LinkedIn</a>
+  <a class="btn" href="mailto:divya.sanam@gmail.com">Email me</a>
+ </div>
+ <p class="addr">divya.sanam@gmail.com</p>
+</div></section>
+<footer>© 2026 Divya Harnadhbabu Sanam · Mumbai, India</footer>
+
+<script>
+{
+ const jobs=[
+  {n:"Ingenero",r:"Consultant",s:2005.5,e:2007,c:"var(--s3)",d:"Plant data integration and monitoring systems."},
+  {n:"Citi (via Wipro)",r:"Senior Software Engineer",s:2007,e:2009.4,c:"var(--s2)",d:"Built Citi's access-card management system end to end; led a team of 4 across multi-country rollouts."},
+  {n:"J.P. Morgan",r:"Associate",s:2009.4,e:2014.1,c:"var(--s1)",d:"Full-stack .NET development for hedge fund trade capture, pricing and settlement."},
+  {n:"MSCI",r:"Associate",s:2014.1,e:2015.6,c:"var(--s3)",d:"ITIL workflow automation tools with ASP.NET MVC and SQL Server."},
+  {n:"Accenture",r:"Software Engineering Associate Manager",s:2015.6,e:2022.7,c:"var(--s2)",d:"Led teams for Société Générale, Western Union, Florida DMV (onsite, USA), Mondelez and LyondellBasell, up to 35+ engineers."},
+  {n:"J.P. Morgan",r:"Vice President",s:2022.7,e:2025.4,c:"var(--s1)",d:"Headed the India engineering team for Athena, the post-trade management platform."},
+  {n:"AI/ML + AITHON",r:"AI/ML programme · AITHON (2 months)",s:2025.4,e:2026.9,c:"var(--green)",ai:1,d:"Executive PG Diploma in AI & ML with a GenAI focus, then worked on Validus at AITHON, an AI fintech startup."}
+ ];
+ const span=jobs.at(-1).e-jobs[0].s;
+ const fmt=y=>Math.floor(y);
+ const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+ const hs=[62,72,86,70,90,100,100];
+ document.getElementById('tl').innerHTML=jobs.map((j,i)=>{
+  const w=((j.e-j.s)/span*100).toFixed(2);
+  return `<div class="seg${j.ai?' ai':''}" style="flex:${w} 1 0;--w:${Math.max(w*1.6,14)}%;--h:${hs[i]}%;--c:${j.c};--d:${i*0.08}s" title="${esc(j.n)}"><span class="ml">${esc(j.n)} · ${fmt(j.s)}</span></div>`}).join('');
+ document.getElementById('tll').innerHTML=jobs.map(j=>{
+  const w=((j.e-j.s)/span*100).toFixed(2);
+  return `<div class="${j.ai?'ai':''}" style="flex:${w} 1 0"><b>${esc(j.n)}</b>${fmt(j.s)}</div>`}).join('');
+ const projects=[
+  {f:1,cap:1,t:"Capstone: Hybrid RAG + fine-tuning for customer support",tag:"Generative AI · Capstone project",r:"94.5%",rl:"correct policy retrieved (up from 47.4%)",
+   w:"A customer-support assistant that reads short, often misspelled customer messages, works out what the customer wants, and answers from the company's own policy documents (SOPs) instead of making things up. I compared three systems on the same 391 test queries: a plain model, naive RAG, and my hybrid RAG with a fine-tuned intent router.",
+   d:["Cleaned 3,902 Bitext support messages (27 intents) and built a stratified 80/10/10 split with zero leakage","Measured a baseline: the plain model invented delivery times in 15.9% of answers","Built naive RAG on 13 SOPs with MiniLM embeddings and ChromaDB, and found it fetched the right SOP only 47.4% of the time","Fine-tuned Qwen2.5-1.5B with QLoRA (4-bit, rank 16, only 0.14% of parameters) to output the intent as strict JSON, in 5.4 minutes on a laptop GPU","Used the router's intent to pick the SOP: 87% exact intent match, retrieval accuracy up to 94.5%, unsupported claims down to 6.1%","Evaluated with ROUGE, BLEU, a hallucination check, consistency tests and an adversarial subset"],
+   lang:"Python",lib:"PyTorch, Hugging Face Transformers, PEFT (LoRA/QLoRA), bitsandbytes, LangChain, ChromaDB, sentence-transformers, rouge-score, NLTK, scikit-learn",tool:"Qwen2.5-1.5B-Instruct, NVIDIA RTX 4070 GPU, Jupyter, PyCharm"},
+  {f:1,t:"Legal document Q&A with RAG",tag:"Generative AI · NLP",r:"0.90",rl:"context precision & recall (RAGAS)",
+   w:"A question-answering system over legal agreements such as NDAs. It finds the relevant clauses and answers in plain language, with the source shown.",
+   d:["Explored the documents: length, word frequency, TF-IDF similarity","Split documents into 1,000-character chunks with overlap","Embedded chunks with MiniLM and stored them in a Chroma vector database","Built a retrieval chain with FLAN-T5 that returns answers with their sources","Evaluated retrieval quality with RAGAS against a 6,695-question benchmark"],
+   lang:"Python",lib:"LangChain, Hugging Face Transformers, sentence-transformers, ChromaDB, RAGAS, NLTK, scikit-learn",tool:"Jupyter, Hugging Face Hub"},
+  {f:1,t:"Recipe entity extraction (NER)",tag:"NLP · Sequence labelling",r:"98%",rl:"validation accuracy",
+   w:"A named-entity model that reads recipe text and tags each word as an ingredient, quantity or unit, to build a structured recipe database.",
+   d:["Cleaned the data and removed rows where tokens and labels didn't line up","Engineered features: word shape, neighbouring words, regex for fractions and numbers","Trained a Conditional Random Field (CRF) model on a 70/30 split","Analysed errors: most came from words that can be a unit or an ingredient (e.g. cloves)"],
+   lang:"Python",lib:"sklearn-crfsuite, spaCy, scikit-learn, pandas, seaborn",tool:"Jupyter"},
+  {f:1,t:"Steel surface defect detection",tag:"Computer vision · Transfer learning",r:"97.8%",rl:"validation accuracy",
+   w:"An image classifier that spots six kinds of defects on steel surfaces (scratches, patches, inclusions and more) for quality inspection.",
+   d:["Prepared 1,800 images: grayscale to RGB, resized to 224×224, ImageNet normalisation","Used a pretrained MobileNetV2 with a frozen backbone and a new classifier head","Trained only 7,686 of 2.27M parameters to avoid overfitting on a small dataset","Checked bias and variance: 99.4% train vs 97.8% validation, a gap of 1.6%"],
+   lang:"Python",lib:"TensorFlow / Keras, MobileNetV2, scikit-learn, NumPy, Matplotlib",tool:"Jupyter, GPU runtime"},
+  {t:"Cardiovascular risk prediction",tag:"Machine learning · Classification",r:"72%",rl:"test accuracy",
+   w:"A model that predicts heart-disease risk from patient data, to help doctors prioritise consultations.",
+   d:["Cleaned impossible blood-pressure and height values; added a BMI feature","Built SVM, Decision Tree and Random Forest models","Tuned the probability cutoff (0.43) and used grid search for hyperparameters","Spotted overfitting in Random Forest (99.6% train vs 70.7% test) and wrote model cards"],
+   lang:"Python",lib:"scikit-learn, pandas, NumPy, Matplotlib",tool:"Jupyter"},
+  {t:"Used-car price prediction",tag:"Machine learning · Regression",r:"0.92",rl:"R² score",
+   w:"A regression model that predicts used-car prices for a reseller from features like mileage, fuel type and performance.",
+   d:["Analysed distributions, correlations and outliers","Engineered and encoded features","Compared Linear, Ridge and Lasso regression with cross-validated tuning","Found that regularisation added little: the baseline already generalised well"],
+   lang:"Python",lib:"scikit-learn, statsmodels, SciPy, pandas, seaborn",tool:"Jupyter"},
+  {t:"California traffic collisions ETL",tag:"Big data · ETL",r:"Spark",rl:"end-to-end pipeline",
+   w:"An ETL and analysis pipeline on California's statewide collision records (SWITRS) to find patterns that support road safety.",
+   d:["Extracted four tables (collisions, parties, victims, locations) from SQLite","Cleaned and transformed the data with PySpark and loaded it to Amazon S3","Found peaks: Los Angeles County, March, and 5 PM rush hour","Showed that traffic volume, not bad weather, drives most collisions"],
+   lang:"Python, SQL",lib:"PySpark, pandas, seaborn",tool:"Apache Spark, AWS S3, SQLite"},
+  {t:"NYC taxi operations analysis",tag:"Data analysis · EDA",r:"300k",rl:"trips analysed (2023)",
+   w:"Exploratory analysis of New York yellow-taxi trips to improve fleet positioning and pricing.",
+   d:["Sampled about 300,000 trips by date and hour from a year of data","Cleaned negative fares, missing values and outliers","Mapped demand by zone and hour with geospatial plots","Recommended where to position cabs and time-based pricing changes"],
+   lang:"Python",lib:"pandas, GeoPandas, PyArrow, seaborn, Matplotlib",tool:"Jupyter"}
+ ];
+ const card=p=>`<article class="proj${p.cap?' cap':''}"><div class="top"><div><span class="tag">${esc(p.tag)}</span><h4 style="margin-top:10px">${esc(p.t)}</h4></div><div class="res"><strong>${esc(p.r)}</strong><span>${esc(p.rl)}</span></div></div>
+  <div><div class="lbl">The project</div><p>${esc(p.w)}</p></div>
+  <div><div class="lbl">What I did</div><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <dl class="tech"><dt>Language</dt><dd>${esc(p.lang)}</dd><dt>Libraries</dt><dd>${esc(p.lib)}</dd><dt>Tools</dt><dd>${esc(p.tool)}</dd></dl></article>`;
+ document.getElementById('feat').innerHTML=projects.filter(p=>p.f).map(card).join('');
+ document.getElementById('more').innerHTML=projects.filter(p=>!p.f).map(card).join('');
+ document.getElementById('exp').innerHTML=jobs.slice().reverse().map(j=>`<div class="row${j.ai?' now':''}"><div class="when">${fmt(j.s)} – ${j.ai?'now':fmt(j.e)}</div><div><h3>${esc(j.n)} <span>· ${esc(j.r)}</span></h3><p>${esc(j.d)}</p></div></div>`).join('');
+}
+</script>
+</body>
+</html>
